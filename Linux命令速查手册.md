@@ -81,7 +81,19 @@
 | `netstat/ss` | 网络连接 | `-tuln`（查看监听端口），`ss` 替代 `netstat` |
 | `ip` | 网络配置 | 例：`ip addr show`（查看IP） |
 
----
+### 防火墙
+| 操作 | 指令 |
+| :--- | :--- |
+| 查看防火墙状态 | `systemctl status firewalld` / `firewall-cmd --state` |
+| 暂时关闭防火墙 | `systemctl stop firewalld` |
+| 永久关闭防火墙(禁用开机自启) | `systemctl disable firewalld` |
+| 暂时开启防火墙 | `systemctl start firewalld` |
+| 永久开启防火墙(启用开机自启) | `systemctl enable firewalld` |
+| 开放指定端口 | `firewall-cmd --zone=public --add-port=8080/tcp --permanent` |
+| 关闭指定端口 | `firewall-cmd --zone=public --remove-port=8080/tcp --permanent` |
+| 立即生效(重新加载) | `firewall-cmd --reload` |
+| 查看开放端口 | `firewall-cmd --zone=public --list-ports` |
+
 
 ## 七、压缩与解压
 
